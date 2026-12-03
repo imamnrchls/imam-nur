@@ -14,6 +14,16 @@ window.SITE = {
   role: "People person, hiker & music lover",
   location: "Jakarta, Indonesia",
   motto: "jusqu’à la fin",
+  // The easter egg behind the "+" under the motto on the About page: what it means, and where it shows up in my life.
+  mottoNote: {
+    meaning: "French for “until the end.” Not until it gets hard, not until someone else takes over: until the thing is done.",
+    lines: [
+      ["On the trail", "A climb isn't over at the summit. It's over when everyone is back down, together."],
+      ["With people", "At work I look after drivers from the day they're recruited to the day they move on: not just the hire, the whole road."],
+      ["In what I make", "From a system for my team to an invitation for someone's wedding day, I see things through: built, checked again, then shared."],
+    ],
+    close: "Less a boast than a reminder: finish what you start, and stay with the people you start it with.",
+  },
   email: "imam.nurcholis@outlook.com",   // shown on About / Contact
   links: [
     { label: "Instagram", url: "https://www.instagram.com/imamnrchls/" },

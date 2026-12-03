@@ -391,6 +391,33 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .motto-line .mc-sp { display: inline-block; width: .22em; }
 .motto-mark { position: relative; z-index: 1; display: inline-flex; justify-content: center; margin-top: clamp(20px, 3vw, 34px); opacity: .6; }
 .motto-plate:hover .motto-mark .pick-mark { transform: rotate(90deg); }
+/* The easter egg: the "+" is a button. It turns into an × and unfolds a note on what the motto means. */
+button.motto-mark { padding: 14px; margin-bottom: -14px; margin-left: auto; margin-right: auto; border: 0; background: none; color: inherit; cursor: pointer; transition: opacity .3s; }
+button.motto-mark:hover, button.motto-mark:focus-visible { opacity: 1; }
+button.motto-mark:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+button.motto-mark[aria-expanded="true"] .pick-mark, .motto-plate:hover button.motto-mark[aria-expanded="true"] .pick-mark { transform: rotate(135deg); }
+.motto-note { position: relative; z-index: 1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .9s var(--ease); text-align: center; }
+.motto-note.open { grid-template-rows: 1fr; }
+.mn-inner { min-height: 0; overflow: hidden; max-width: 760px; margin: 0 auto; }
+.motto-note.open .mn-inner { padding-top: clamp(28px, 4vw, 48px); }
+.mn-label { display: block; color: var(--muted); }
+.mn-meaning { margin: 14px auto 0; max-width: 30ch; font-family: var(--display); font-size: clamp(24px, 2.6vw, 38px); line-height: 1.15; text-wrap: balance; }
+.mn-lines { list-style: none; padding: 0; margin: clamp(26px, 3.4vw, 44px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: left; border-top: 1px solid var(--line); }
+.mn-lines li { padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.mn-k { color: var(--muted); }
+.mn-v { font-size: clamp(15px, 1.05vw, 17px); line-height: 1.55; }
+.mn-close { margin: clamp(26px, 3.4vw, 40px) auto 0; max-width: 34ch; font-family: var(--display); font-size: clamp(20px, 1.9vw, 28px); line-height: 1.25; text-wrap: balance; }
+/* each part rises in turn once the note opens */
+.mn-label, .mn-meaning, .mn-lines li, .mn-close { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .9s var(--ease); }
+.motto-note.open :is(.mn-label, .mn-meaning, .mn-lines li, .mn-close) { opacity: 1; transform: none; }
+.motto-note.open .mn-label { transition-delay: .25s; }
+.motto-note.open .mn-meaning { transition-delay: .35s; }
+.motto-note.open .mn-lines li:nth-child(1) { transition-delay: .5s; }
+.motto-note.open .mn-lines li:nth-child(2) { transition-delay: .6s; }
+.motto-note.open .mn-lines li:nth-child(3) { transition-delay: .7s; }
+.motto-note.open .mn-close { transition-delay: .85s; }
+@media (max-width: 700px) { .mn-lines { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .motto-note, .mn-label, .mn-meaning, .mn-lines li, .mn-close { transition: none; } }
 
 /* A partial index: run-in serif lists, the site's "+" between the words */
 .index-of { margin-bottom: clamp(90px, 11vw, 170px); }
