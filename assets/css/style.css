@@ -486,7 +486,14 @@ a.index-key:hover { color: var(--ink); }
 }
 .foot-row nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
 .foot-row a:hover { text-decoration: underline; }
-.foot-motto { font-family: var(--display); font-size: 16px; line-height: 1; text-transform: none; letter-spacing: .01em; opacity: .82; }
+/* The motto signs off every page, like a signature on a painting: large serif over the picture, a pen stroke under it */
+.foot-sign { position: relative; display: inline-block; margin: 0 0 clamp(18px, 2.2vw, 30px); font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4vw, 64px); line-height: 1; letter-spacing: -.005em; color: var(--paper); text-shadow: 0 2px 26px rgba(11, 11, 11, .45); }
+.home .foot-big + .foot-sign { margin-top: clamp(26px, 3.4vw, 52px); }
+.foot-sign .fs-m { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .01em .18em; margin: -.1em -.01em -.18em; }
+.foot-sign .fs-c { display: inline-block; will-change: transform; }
+.foot-sign .fs-sp { display: inline-block; width: .24em; }
+.fs-swash { position: absolute; left: -2%; top: 100%; width: 108%; height: auto; margin-top: -.12em; overflow: visible; pointer-events: none; }
+.fs-swash path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; opacity: .8; }
 
 .topbar { transition: opacity .35s; }
 .foot-in-view .topbar { opacity: 0; pointer-events: none; }

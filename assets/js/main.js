@@ -106,9 +106,9 @@
     <div class="foot-lines" aria-hidden="true"><i class="v v1"></i><i class="v v2"></i></div>
     <div class="foot-inner">
       ${isHome && F.cta ? `<p class="foot-big">${words(F.cta)} ${words("—")} <a href="about.html#contact">${words(F.ctaLink || "say hello")}</a><span class="w"><span>.</span></span></p>` : ""}
+      ${S.motto ? `<p class="foot-sign" lang="fr" aria-label="${esc(S.motto)}"><span aria-hidden="true">${[...S.motto].map((ch) => ch === " " ? '<span class="fs-sp"> </span>' : `<span class="fs-m"><span class="fs-c">${esc(ch)}</span></span>`).join("")}</span><svg class="fs-swash" viewBox="0 0 300 26" aria-hidden="true" focusable="false"><path d="M3 17 C 46 9, 88 21, 134 15 S 214 5, 252 11 C 270 14, 284 12, 297 7"/></svg></p>` : ""}
       <div class="foot-row small">
         <span>© ${new Date().getFullYear()} ${esc(niceName)}</span>
-        ${S.motto ? `<span class="foot-motto" lang="fr">${esc(S.motto)}</span>` : ""}
         <nav>${S.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</nav>
       </div>
     </div>`;
@@ -120,6 +120,17 @@
     if (ws.length) {
       gsap.set(ws, { yPercent: 120 });
       ScrollTrigger.create({ trigger: footer, start: "top 78%", once: true, onEnter: () => gsap.to(ws, { yPercent: 0, duration: 1.2, ease: "expo.out", stagger: 0.045 }) });
+    }
+    // The motto signs off the page: its letters rise one by one, then a pen stroke draws itself underneath
+    const sc = footer.querySelectorAll(".foot-sign .fs-c"), sw = footer.querySelector(".fs-swash path");
+    if (sc.length) {
+      gsap.set(sc, { yPercent: 118 });
+      const len = sw ? sw.getTotalLength() : 0;
+      if (sw) gsap.set(sw, { strokeDasharray: len, strokeDashoffset: len });
+      ScrollTrigger.create({ trigger: footer, start: "top 72%", once: true, onEnter: () => {
+        gsap.to(sc, { yPercent: 0, duration: 1.3, ease: "expo.out", stagger: 0.045, delay: ws.length ? 0.5 : 0 });
+        if (sw) gsap.to(sw, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", delay: (ws.length ? 0.5 : 0) + 0.55 });
+      } });
     }
     const fl = footer.querySelectorAll(".foot-lines i");
     if (fl.length) gsap.from(fl, { scaleY: 0, transformOrigin: "top", duration: 1.8, ease: "expo.inOut", stagger: 0.12, scrollTrigger: { trigger: footer, start: "top 80%", once: true } });
