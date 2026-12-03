@@ -59,7 +59,7 @@ window.SITE = {
       { title: "People", text: "By day I work in human capital. I lead Driver Management at MODA, a joint venture of Astra and Toyota, and look after a frontline workforce of more than 350 people, from the day they are recruited to the day they move on. I started out in Astra's Human Capital Trainee program. What keeps me there is simple: I like people, and I like watching them grow.", link: { label: "Work", href: "portfolio.html" } },
       { title: "Trails", text: "Outside work you'll most likely find me on a mountain trail with a heavy pack, camping above the clouds, or on a road trip with friends. On ordinary days it's the gym, a run or a ride. A camera usually comes along.", link: { label: "Gallery", href: "photos.html" } },
       { title: "Sound & screen", text: "There's nearly always music in my ears: psychedelia, Britpop, and guitar bands from the nineties to now. The {records} records I keep coming back to are on the Music page. In films I go for drama, romance, and anything that gets under the skin.", link: { label: "Music", href: "music.html" } },
-      { title: "Making", text: "Now and then I write: short poems, essays and notes, in Indonesian and in English. I also build small things for the web: a driver management system for my team, two sites for Akar Asa, a nature group on the slopes of Mount Merbabu, a wedding invitation, and this site.", link: { label: "Writing", href: "writing.html" } },
+      { title: "Making", text: "Now and then I write: short poems, essays and notes, in Indonesian and in English. I also build small things for the web: a driver management system for my team, two sites for Akar Asa, a nature group on the slopes of Mount Merbabu, Lembar Kabar, a small studio for digital wedding and birthday invitations, and this site.", link: { label: "Writing", href: "writing.html" } },
     ],
     // "A partial index": the records come from the Music page by themselves; these are the rest
     films: ["Sinners", "Fight Club", "Forrest Gump", "Train Dreams", "500 Days of Summer", "La La Land"],
@@ -144,14 +144,18 @@ window.SITE = {
       url: "https://akarasa.space",
     },
     {
-      id: "wedding-invitation", code: "PF-007-2", title: "Sifa & Yoga — Online Wedding Invitation", year: "2026", type: "Website",
-      summary: "A personalised online wedding invitation: a cinematic cover, a countdown and the couple's story told as a timeline.",
-      body: "I made the online invitation for the wedding of Sifa and Yoga. The invitation is private, so there is no public link.\n\n## The experience\n\nGuests land on a dark cover with the couple in silhouette and a greeting addressed to them (\"Dear …\"), then tap Open Invitation to enter. Inside there is a live countdown to the day, the couple's introduction, and a \"Love Story\" timeline from their reunion, through the engagement, to the wedding.\n\n## Design\n\nA dark, editorial look: a large high-contrast serif for the names and monogram, small spaced capitals for labels, and a cover that works as a quiet title screen. Only the cover is shown here; the rest of the invitation is for the couple's guests.",
-      cover: "images/work/wedding-cover.webp", coverAlt: "The invitation's cover: a couple in silhouette inside a dark red circle, the monogram S | Y and an Open Invitation button",
+      id: "lembar-kabar", code: "PF-007-2", title: "Lembar Kabar", year: "2026", type: "Product & website",
+      summary: "A digital invitation studio I designed and built: wedding and birthday invitations, a digital guest book, and the shop that sells them.",
+      body: "Lembar Kabar started with one online wedding invitation and grew into a small product. Everything on [lembarkabar.web.id](https://www.lembarkabar.web.id) is mine: the brand, the invitation themes, the shop and the tools couples use on the day.\n\n## The invitations\n\nThirteen ready-made themes, eleven for weddings and two for birthdays, in four styles: elegant, traditional, botanical and playful. They range from a dark silhouette cover to a Betawi verandah, a boarding pass and a newspaper front page. Visitors type their own names and see them on the cover of every theme before they order.\n\nOne link holds the schedule, a map, RSVP and wishes from guests, with a gallery and music in the fuller packages. Couples who want something of their own can have a custom design made from scratch.\n\n## The shop\n\nThree packages: Esensial (Rp100,000), Lengkap (Rp250,000) and Signature (Rp450,000), ready in one to five working days. Visitors save favourites, fill a cart and send the order to WhatsApp with the summary already written. Invitations stay online for three months after the event.\n\n## On the day: the digital guest book\n\nAn event dashboard for the guest list, RSVPs and moderating wishes, with a CSV export. Each guest gets a personal QR card; a tablet at the door checks guests in, and wishes appear live on a screen at the venue.",
+      cover: "images/work/lembarkabar-hero.webp", coverAlt: "The Lembar Kabar homepage: “Untuk hari yang kalian janjikan.” beside a floral invitation card for Mia & Sebastian",
+      stats: [["13", "invitation themes"], ["3", "packages, from Rp100,000"], ["1", "digital guest book with QR check-in"]],
       gallery: [
-        { src: "images/work/wedding-mobile.webp", caption: "The cover on a phone", w: 600, h: 1300, phone: true },
+        { src: "images/work/lembarkabar-collection.webp", caption: "The collection: every theme shows the visitor's own names on its cover", w: 1440, h: 900 },
+        { src: "images/work/lembarkabar-guestbook.webp", caption: "The digital guest book: check-in desk, live wishes screen, event dashboard and QR cards (sample data)", w: 1440, h: 900 },
+        { src: "images/work/lembarkabar-mobile.webp", caption: "lembarkabar.web.id on a phone", w: 600, h: 1298, phone: true },
+        { src: "images/work/wedding-mobile.webp", caption: "Where it started: a private invitation for Sifa & Yoga", w: 600, h: 1300, phone: true },
       ],
-      url: "",
+      url: "https://www.lembarkabar.web.id",
     },
     {
       id: "watch-faces", code: "PF-008-5", title: "Watch Faces", year: "2026", type: "Watch faces",
