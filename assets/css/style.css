@@ -486,7 +486,6 @@ a.index-key:hover { color: var(--ink); }
 }
 .foot-row nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
 .foot-row a:hover { text-decoration: underline; }
-.foot-motto { font-family: var(--display); font-size: 16px; line-height: 1; text-transform: none; letter-spacing: .01em; opacity: .82; }
 
 .topbar { transition: opacity .35s; }
 .foot-in-view .topbar { opacity: 0; pointer-events: none; }
