@@ -281,7 +281,15 @@
            <i class="m-reg m-bl" aria-hidden="true"></i><i class="m-reg m-br" aria-hidden="true"></i>
            <span class="motto-ghost" aria-hidden="true">${esc(S.motto)}</span>
            <p class="motto-line" lang="fr" aria-label="${esc(S.motto)}"><span aria-hidden="true">${mottoChars}</span></p>
-           <span class="motto-mark" aria-hidden="true"><i class="pick-mark"></i></span>
+           ${S.mottoNote ? `<button type="button" class="motto-mark" aria-expanded="false" aria-controls="motto-note" aria-label="What does it mean?"><i class="pick-mark" aria-hidden="true"></i></button>
+           <div class="motto-note" id="motto-note" aria-hidden="true" inert>
+             <div class="mn-inner">
+               <span class="mn-label small">Note — what it means</span>
+               <p class="mn-meaning">${esc(S.mottoNote.meaning)}</p>
+               ${S.mottoNote.lines?.length ? `<ol class="mn-lines">${S.mottoNote.lines.map(([k, v], i) => `<li><span class="mn-k small">${esc(k)}</span><span class="mn-v">${esc(v)}</span></li>`).join("")}</ol>` : ""}
+               ${S.mottoNote.close ? `<p class="mn-close">${esc(S.mottoNote.close)}</p>` : ""}
+             </div>
+           </div>` : `<span class="motto-mark" aria-hidden="true"><i class="pick-mark"></i></span>`}
          </section>` : ""}
          <section class="index-of" aria-labelledby="index-h">
            <h2 class="facts-label small" id="index-h" data-reveal>A partial index</h2>
@@ -520,6 +528,21 @@
   }
 
   /* ---------- Photos: lightbox ---------- */
+  /* ---------- About: the easter egg behind the "+" under the motto ---------- */
+  const mottoBtn = page === "about" && document.querySelector("button.motto-mark");
+  if (mottoBtn) {
+    const note = document.getElementById("motto-note");
+    mottoBtn.addEventListener("click", () => {
+      const open = mottoBtn.getAttribute("aria-expanded") !== "true";
+      mottoBtn.setAttribute("aria-expanded", String(open));
+      mottoBtn.setAttribute("aria-label", open ? "Close the note" : "What does it mean?");
+      note.classList.toggle("open", open);
+      note.setAttribute("aria-hidden", String(!open));
+      note.inert = !open;
+      if (open) setTimeout(() => window.ScrollTrigger?.refresh(), 750);   // the page got taller
+    });
+  }
+
   if (page === "photos" && S.photos.length) {
     // Grid videos: download and play only while on screen (and never on their own with reduced motion)
     const gridVids = document.querySelectorAll(".photo video[data-src]");
