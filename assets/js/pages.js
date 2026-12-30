@@ -246,10 +246,9 @@
       const w = posts[i], next = posts[(i + 1) % posts.length];
       document.title = `${w.title} — ${S.name.join(" ")}`;
       titleLines = toLines(w.title);
-      const blogHome = location.hostname === "blog.imamnur.my.id" ? "/" : "blog.html";
       html = head(titleLines, w.excerpt, w.code) +
         `<article class="article">
-           <div class="meta small" data-reveal><span>${fmtDate(w.date)}</span><span class="muted">${esc(w.code)}</span>${w.tags?.length ? `<span class="muted">${esc(w.tags.join(", "))}</span>` : ""}<a href="${blogHome}">${U.icon("left")} All posts</a>${w.source ? `<a href="${esc(w.source)}" target="_blank" rel="noopener">Original post ${U.icon("ne")}</a>` : ""}</div>
+           <div class="meta small" data-reveal><span>${fmtDate(w.date)}</span><span class="muted">${esc(w.code)}</span>${w.tags?.length ? `<span class="muted">${esc(w.tags.join(", "))}</span>` : ""}<a href="blog.html">${U.icon("left")} All posts</a>${w.source ? `<a href="${esc(w.source)}" target="_blank" rel="noopener">Original post ${U.icon("ne")}</a>` : ""}</div>
            <div class="prose" data-reveal>${prose(w.body)}</div>
          </article>
          ${posts.length > 1 ? `<a class="next-link" href="article.html?slug=${encodeURIComponent(next.slug)}"><span class="small">Read next — ${esc(next.code)}</span><span class="t">${esc(next.title)}</span></a>` : ""}`;

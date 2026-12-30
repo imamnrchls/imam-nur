@@ -1,15 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [{ "type": "host", "value": "blog.imamnur.my.id" }],
-      "destination": "/blog.html"
-    }
-  ],
-  "redirects": [
-    { "source": "/writing.html", "destination": "https://blog.imamnur.my.id", "permanent": true },
-    { "source": "/writing",      "destination": "https://blog.imamnur.my.id", "permanent": true },
+      "destination": "/blog.html",
+      "permanent": false
+    },
+    { "source": "/writing.html", "destination": "https://blog.imamnur.my.id/blog.html", "permanent": true },
+    { "source": "/writing",      "destination": "https://blog.imamnur.my.id/blog.html", "permanent": true },
     {
       "source": "/article.html",
       "has": [{ "type": "host", "value": "imamnur.my.id" }],

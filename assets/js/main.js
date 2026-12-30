@@ -61,13 +61,15 @@
   }
 
   /* ---------- Frame, wipe, menu (injected on every page) ---------- */
+  const mainBase = location.hostname === "blog.imamnur.my.id" ? "https://imamnur.my.id/" : "";
+  const menuHref = (h) => (/^https?:\/\//.test(h) ? h : mainBase + h);
   document.body.insertAdjacentHTML("afterbegin", `
     <div class="wipe is-cover" aria-hidden="true"></div>
     <button class="plus" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Main">
       <ol>
-        <li><a href="index.html"><span class="code">00 — Home</span><span class="inner">Home</span><span class="arrow">${icon("ne")}</span></a></li>
-        ${S.menu.map((m, i) => `<li><a href="${esc(m.href)}"><span class="code">${String(i + 1).padStart(2, "0")} — ${esc(m.code)}</span><span class="inner">${esc(m.label)}</span><span class="arrow">${icon("ne")}</span></a></li>`).join("")}
+        <li><a href="${mainBase || "index.html"}"><span class="code">00 — Home</span><span class="inner">Home</span><span class="arrow">${icon("ne")}</span></a></li>
+        ${S.menu.map((m, i) => `<li><a href="${esc(menuHref(m.href))}"><span class="code">${String(i + 1).padStart(2, "0")} — ${esc(m.code)}</span><span class="inner">${esc(m.label)}</span><span class="arrow">${icon("ne")}</span></a></li>`).join("")}
       </ol>
       <div class="menu-foot small"><span>${esc(S.name.join(" "))}</span><span>${esc(S.role)}</span><span>${esc(S.location)}</span></div>
     </nav>`);
