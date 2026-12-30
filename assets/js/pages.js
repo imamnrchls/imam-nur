@@ -227,31 +227,6 @@
         </div>`;
       break;
     }
-    case "writing": {
-      titleLines = ["WRITING"];
-      html = head(titleLines, "Essays, notes and things I want to remember.", menuItem("writing").code) +
-        `<ol class="rows">${S.writing.map((w) => `
-          <li class="row" data-reveal><a href="article.html?slug=${encodeURIComponent(w.slug)}">
-            <span class="code">${esc(w.code)}</span>
-            <span><span class="t">${esc(w.title)}</span><p class="ex">${esc(w.excerpt)}</p></span>
-            <span class="code x mid">${esc((w.tags || []).join(", "))}</span><span class="code r">${fmtDate(w.date)}</span>
-          </a></li>`).join("")}</ol>`;
-      break;
-    }
-    case "article": {
-      const i = S.writing.findIndex((w) => w.slug === params.get("slug"));
-      if (i < 0) { notFound("piece of writing"); break; }
-      const w = S.writing[i], next = S.writing[(i + 1) % S.writing.length];
-      document.title = `${w.title} — ${S.name.join(" ")}`;
-      titleLines = toLines(w.title);
-      html = head(titleLines, w.excerpt, w.code) +
-        `<article class="article">
-           <div class="meta small" data-reveal><span>${fmtDate(w.date)}</span><span class="muted">${esc(w.code)}</span>${w.tags?.length ? `<span class="muted">${esc(w.tags.join(", "))}</span>` : ""}<a href="writing.html">${U.icon("left")} All writing</a>${w.source ? `<a href="${esc(w.source)}" target="_blank" rel="noopener">Original post ${U.icon("ne")}</a>` : ""}</div>
-           <div class="prose" data-reveal>${prose(w.body)}</div>
-         </article>
-         ${S.writing.length > 1 ? `<a class="next-link" href="article.html?slug=${encodeURIComponent(next.slug)}"><span class="small">Read next — ${esc(next.code)}</span><span class="t">${esc(next.title)}</span></a>` : ""}`;
-      break;
-    }
     case "about": {
       titleLines = ["ABOUT"];
       const a = S.about, records = (S.music || []).length;

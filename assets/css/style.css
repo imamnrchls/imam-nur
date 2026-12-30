@@ -1,40 +1,58 @@
 /* ============================================================
    Fonts (self-hosted; Latin and Latin Extended subsets, SIL Open Font License)
    ============================================================ */
-/* Cormorant Garamond, latin-ext */
+/* IBM Plex Mono 300, latin-ext */
 @font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300;
   font-display: swap;
-  src: url(../fonts/cormorant-garamond-latin-ext.woff2) format('woff2');
+  src: url(../fonts/ibm-plex-mono-300-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Cormorant Garamond, latin */
+/* IBM Plex Mono 300, latin */
 @font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300;
   font-display: swap;
-  src: url(../fonts/cormorant-garamond-latin.woff2) format('woff2');
+  src: url(../fonts/ibm-plex-mono-300-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Hanken Grotesk, latin-ext */
+/* IBM Plex Mono 400, latin-ext */
 @font-face {
-  font-family: 'Hanken Grotesk';
+  font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 300 500;
+  font-weight: 400;
   font-display: swap;
-  src: url(../fonts/hanken-grotesk-latin-ext.woff2) format('woff2');
+  src: url(../fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Hanken Grotesk, latin */
+/* IBM Plex Mono 400, latin */
 @font-face {
-  font-family: 'Hanken Grotesk';
+  font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-weight: 300 500;
+  font-weight: 400;
   font-display: swap;
-  src: url(../fonts/hanken-grotesk-latin.woff2) format('woff2');
+  src: url(../fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 500, latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 500, latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -48,12 +66,12 @@
   --line: rgba(11, 11, 11, .55);
   --frame-w: 0px; /* edge inset used for spacing; the decorative frame was removed */
   --pad: clamp(16px, 3vw, 40px);
-  --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --foot-min: clamp(230px, 34vh, 340px); /* inner-page footer height; the picture is sized from this on every page */
-  --display: "Cormorant Garamond", "Times New Roman", Georgia, serif; /* big titles, menu */
+  --display: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.77, 0, .175, 1);
-  --fs-small: 12px;
-  --fs-body: clamp(15px, 1.05vw, 17px);
+  --fs-small: 11px;
+  --fs-body: clamp(13.5px, 0.95vw, 15px);
   color-scheme: light;
 }
 
@@ -148,9 +166,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    Split text (big titles)
    ============================================================ */
 .title {
-  margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase;
-  letter-spacing: -.01em; line-height: .92; text-align: center;
-  font-size: 18vw; /* overwritten by JS fit */
+  margin: 0; font-family: var(--display); font-weight: 300; text-transform: uppercase;
+  letter-spacing: -.04em; line-height: .94; text-align: center;
+  font-size: 16vw; /* overwritten by JS fit */
   white-space: nowrap;
 }
 .title .line { display: block; }
@@ -310,7 +328,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Article / project / about */
 .article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; margin-bottom: 140px; }
 .article .meta { display: flex; flex-direction: column; gap: 6px; }
-.prose { max-width: 62ch; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.6; }
+.prose { max-width: 60ch; font-size: clamp(14.5px, 1.05vw, 16.5px); line-height: 1.7; }
 .prose p { margin: 0 0 1.2em; }
 .prose h2 { font-weight: 400; font-size: 1.5em; letter-spacing: -.02em; line-height: 1.15; margin: 1.8em 0 .6em; }
 .prose a { border-bottom: 1px solid currentColor; }
@@ -384,7 +402,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .motto-line {
   position: relative; z-index: 1; margin: 0;
-  font-family: var(--display); font-weight: 400; font-size: clamp(46px, 8.6vw, 144px); line-height: 1; letter-spacing: -.01em;
+  font-family: var(--display); font-weight: 300; font-size: clamp(32px, 6.2vw, 96px); line-height: 1; letter-spacing: -.04em;
 }
 .motto-line .mc-m { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .01em .12em; margin: -.08em -.01em -.12em; }
 .motto-line .mc { display: inline-block; will-change: transform; }

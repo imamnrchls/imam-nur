@@ -1,6 +1,6 @@
 # imam-nur — personal website
 
-A static personal site for portfolio, photos, writing and personal info.
+A static personal site for portfolio, photos, music and personal info (with Blog hosted at `https://blog.imamnur.my.id`).
 Built with plain HTML, CSS and JavaScript. Animations use [GSAP](https://gsap.com) + ScrollTrigger, and smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis). There is no build step.
 
 ## Pages
@@ -10,7 +10,7 @@ Built with plain HTML, CSS and JavaScript. Animations use [GSAP](https://gsap.co
 | `index.html` | Hero with your name over the mountain photo, with a drifting field of characters behind the name and on the six tiles (`assets/js/ascii-field.js`; turn it off with `heroAscii: false` in `content.js`). The field clears around the mouse and stays still for visitors who prefer reduced motion. Scrolling pins the screen: the photo closes onto the grid line, the name rolls out, a second title rolls in, and six image tiles open. Each tile links to a section. |
 | `portfolio.html` → `project.html?id=…` | Switchable **Exhibition** (one large plate per project—screenshot, animated dial, or artwork drawn from real numbers—with key figures) and **Index** (compact list with hover cover previews) views. Each project has a detail page with screenshots. Set `cover`, `stats`, `art` and `gallery` per project in `content.js`. |
 | `photos.html` | Gallery: photo and video grid with a lightbox (keyboard and swipe) |
-| `writing.html` → `article.html?slug=…` | Writing list, plus a reading page for each piece |
+| `https://blog.imamnur.my.id` | Blog (external custom domain, opened in the same tab; `/writing.html` and `/article.html` redirect here via `vercel.json`) |
 | `about.html` (`#contact`) | Bio, facts, email and links. The portrait has the same drifting characters as the homepage, and the mouse clears them (`ascii: false` under `about` in `content.js` turns this off). |
 | `music.html` | Editorial record list with cover strip, spinning vinyl, tracklists with recommended picks, and Apple Music links |
 
@@ -49,7 +49,7 @@ Then open http://localhost:4174.
 
 GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13 are served from `assets/vendor/`, not a CDN. These files are byte-identical to the npm packages. To upgrade, replace the files and change the `?v=` in the `<script>` tags.
 
-The fonts (Hanken Grotesk and Cormorant Garamond, SIL Open Font License) are served from `assets/fonts/` (Latin and Latin Extended subsets), not Google Fonts.
+The font (IBM Plex Mono — weights 300, 400, 500, SIL Open Font License) is served from `assets/fonts/` (Latin and Latin Extended subsets), not Google Fonts.
 
 Nothing loads from another site except the Apple Music covers on the Music page. So visitors' browsers don't contact Google or a CDN, and a compromised third party cannot change what the site runs.
 

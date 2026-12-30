@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/writing.html", "destination": "https://blog.imamnur.my.id", "permanent": true },
+    { "source": "/writing",      "destination": "https://blog.imamnur.my.id", "permanent": true },
+    { "source": "/article.html", "destination": "https://blog.imamnur.my.id", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
