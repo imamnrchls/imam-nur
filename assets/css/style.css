@@ -111,8 +111,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: grid; place-items: center;
   transition: border-color .4s var(--ease), box-shadow .4s var(--ease), color .35s var(--ease);
 }
-/* Home starts over the photo (pure white); the scroll scene fades it to ink when the paper appears. */
-.home .plus { color: #fff; }
 .plus:hover { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255, 79, 31, .16); color: var(--accent) !important; }
 .menu-open .plus { color: var(--ink) !important; border-color: rgba(255, 79, 31, .45); } /* the menu is always paper */
 .plus span { position: absolute; width: 26px; height: 1px; background: currentColor; /* same 1px weight as the grid lines */ transition: transform .6s var(--ease), background-color .35s var(--ease); }
@@ -185,13 +183,26 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .home { background: var(--paper); }
 .stage {
   position: relative; height: 100vh; height: 100svh; overflow: hidden;
-  --fg: #fff;
-  --ln: rgba(255, 255, 255, .55);
+  --fg: var(--ink);
+  --ln: rgba(11, 11, 11, .35);
   color: var(--fg);
 }
-.hero-bg { position: absolute; inset: 0; overflow: hidden; background: #2b2a28; will-change: clip-path; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; }
-.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.32), rgba(0,0,0,.30) 40%, rgba(0,0,0,.40)); } /* dark enough that the white name keeps about 3:1 (large text) even over the pale clouds of the current photo */
+/* A relief print in layers, back to front: sky, sun, ridge | the name | the hikers' hill.
+   The hills are sized by height and pinned by their top edge, so they meet the name at the same place on any screen. */
+.hero-bg, .hero-front { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
+.hero-bg { background: #ece2cc; }
+.hero-front { z-index: 4; pointer-events: none; }
+.art { position: absolute; will-change: transform; }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.art-sky { inset: 0; }
+.art-sun { width: min(52svh, 74vw); aspect-ratio: 1; left: 73%; top: 9svh; margin-left: calc(min(52svh, 74vw) / -2); }
+/* wider than the screen by the distance the mouse can slide them; taller by the distance they rise on scroll */
+.art-ridge, .art-front { left: -28px; right: -28px; }
+.art-ridge { top: 42svh; height: 62svh; }
+.art-front { top: 58svh; height: 50svh; }
+.art-ridge img, .art-front img { object-position: 42% 0; }
+/* the ground sinks into ink, so the small print on it can be read */
+.hero-front::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24svh; background: linear-gradient(to top, rgba(22, 28, 42, .92), rgba(22, 28, 42, .72) 30%, rgba(22, 28, 42, 0)); }
 .ascii-field { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 .about-fig .portrait { position: relative; }
 
@@ -202,8 +213,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .lines .v2 { left: 66.666%; }
 .lines .h { left: 0; right: 0; height: 1px; top: 50%; transform-origin: center; }
 
+/* Top archival colophon flanking the "+" button */
+.hero-top {
+  position: absolute; z-index: 5; top: calc(var(--frame-w) + 34px); left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 0 calc(var(--frame-w) + 18px); /* same edges as the small print at the bottom */
+  color: var(--fg); pointer-events: none;
+}
+.hero-loc { display: inline-flex; align-items: center; gap: 8px; }
+.hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 79, 31, .28); }
+
 .titles { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; pointer-events: none; }
 .titles .title { grid-area: 1 / 1; }
+.title--name { position: relative; top: -7svh; font-weight: 400; }
 .title--index { z-index: 0; color: transparent; -webkit-text-stroke: 1px var(--ink); }
 
 .tiles {
@@ -287,19 +309,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-meta {
   position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(var(--frame-w) + 18px);
   display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 0 calc(var(--frame-w) + 18px);
-  color: var(--fg); pointer-events: none;
+  color: var(--paper); pointer-events: none;
 }
 .hero-meta > * { pointer-events: auto; }
 .hero-meta .c { text-align: center; }
 .hero-meta .r { text-align: right; grid-column: 3; justify-self: end; }
 .hero-meta .c { grid-column: 2; }
 .hero-meta a:hover { text-decoration: underline; }
-.scroll-cue { display: inline-flex; gap: 8px; align-items: center; }
-.scroll-cue i { display: inline-block; width: 1px; height: 22px; background: currentColor; transform-origin: top; animation: cue 1.8s var(--ease) infinite; }
+.scroll-cue { display: inline-flex; gap: 8px; align-items: center; transition: color .3s; }
+.scroll-cue:hover { color: var(--accent); }
+.scroll-cue i { display: inline-block; width: 1.5px; height: 22px; background: var(--accent); transform-origin: top; animation: cue 1.8s var(--ease) infinite; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 @media (max-width: 700px) {
   .lines .v1 { left: 50%; } .lines .v2 { display: none; }
+  .hero-coord, .hero-ed { display: none; }
   /* On phones the centre line passes through the plus. --gy (set by main.js while scrolling) is where the plus sits
      along the line, so the gap always stays around the plus. */
   .lines .v1, .home .foot-lines .v1 {

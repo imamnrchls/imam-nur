@@ -1,4 +1,4 @@
-/* Drifting fields of characters: behind the homepage name, on the six homepage tiles, and over the About portrait.
+/* Drifting fields of characters: in the sky behind the homepage name, on the six homepage tiles, and over the About portrait.
    A slowly moving cloud-like noise pattern is drawn as a grid of faint monospace characters over a picture.
    Denser parts use heavier symbols, the edges of each cloud spell letters from the name,
    and the mouse clears a soft hole around itself.
@@ -201,13 +201,13 @@
   };
 
   /* ---------- Homepage hero and the six tiles ---------- */
-  const hero = document.querySelector(".hero-bg");
-  if (hero && S.heroAscii !== false) {
-    mount(hero, {
-      ...LOOK, scale: 0.0468,
+  const hero = document.querySelector(".hero-bg"), sky = document.querySelector(".art-sky");
+  if (hero && sky && S.heroAscii !== false) {
+    mount(sky, {
+      ...LOOK, scale: 0.0468, color: "#2b3448", boost: 0.55,   // ink on the pale printed sky
       cell: (w) => (w < 700 ? 11 : w < 1200 ? 13 : 14),
       radius: (w) => Math.max(110, Math.min(220, w * 0.13)),
-      visible: () => !clippedShut(hero),                   // the scroll scene closes the photo onto the grid line
+      visible: () => !clippedShut(hero),                   // the scroll scene closes the picture onto the grid line
     });
     document.querySelectorAll(".tile-img").forEach((tile) => mount(tile, {
       ...LOOK, scale: 0.11, boost: 1.5, shadow: "rgba(11, 11, 11, .6)",   // small, varied photos: smaller clouds, bolder characters

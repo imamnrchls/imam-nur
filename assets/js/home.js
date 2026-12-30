@@ -2,16 +2,29 @@
 (function () {
   const S = window.SITE, U = window.UI;
   const stage = document.querySelector(".stage");
-  const bgImg = document.querySelector(".hero-bg img");
+  const layers = [...document.querySelectorAll(".art img")];   // the printed landscape: sky, sun, ridge, front
   const nameEl = document.querySelector(".title--name");
   const indexEl = document.querySelector(".title--index");
   const tilesEl = document.querySelector(".tiles");
 
-  if (bgImg.getAttribute("src") !== S.heroImage) bgImg.src = S.heroImage;
   const credit = document.querySelector(".credit");
   if (S.heroCredit && S.heroCredit.label) { credit.href = S.heroCredit.url || "#"; credit.textContent = S.heroCredit.label; }
   else credit.remove();
   document.querySelector(".meta-role").textContent = S.role;
+
+  // Top archival colophon: live Jakarta time + motto/year
+  const clockEl = document.querySelector(".hero-clock");
+  const edEl = document.querySelector(".hero-ed");
+  if (edEl) edEl.textContent = `${S.motto || "Archive"} · ${new Date().getFullYear()}`;
+  if (clockEl) {
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false });
+    const updateClock = () => { clockEl.textContent = `JKT ${fmt.format(new Date())}`; };
+    let ct = 0;
+    const startClock = () => { if (ct || document.hidden) return; updateClock(); ct = setInterval(updateClock, 15000); };
+    const stopClock = () => { clearInterval(ct); ct = 0; };
+    startClock();
+    document.addEventListener("visibilitychange", () => (document.hidden ? stopClock() : startClock()));
+  }
 
   const nameChars = U.splitTitle(nameEl, S.name);
   const indexChars = U.splitTitle(indexEl, S.indexTitle);
@@ -54,7 +67,7 @@
     gsap.set(tileMeta, { autoAlpha: 1, y: 0 });
   } else {
     gsap.set(indexChars, { yPercent: 110 });
-    gsap.set(".hero-bg", { clipPath: "inset(0% 0% 0% 0%)" });
+    gsap.set([".hero-bg", ".hero-front"], { clipPath: "inset(0% 0% 0% 0%)" });
     gsap.set(tiles, { autoAlpha: 1 });
     gsap.set(tileImgs, { clipPath: "inset(100% 0% 0% 0%)" });
     gsap.set(tileImgs.length ? tilesEl.querySelectorAll(".tile-img img") : [], { scale: 1.35 });
@@ -66,11 +79,15 @@
   /* ---------- Intro (runs once, after the background is ready) ---------- */
   function intro() {
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    if (U.reduced) { U.reveal(); tl.set([".lines i", nameChars, ".hero-meta", ".plus"], { clearProps: "all" }); return tl; }
+    if (U.reduced) { U.reveal(); tl.set([".lines i", nameChars, ".hero-meta", ".hero-top", ".plus"], { clearProps: "all" }); return tl; }
     U.reveal();
-    // The intro moves the inner layer (.ci, .hero-bg) and the scroll scene moves the outer layer
-    // (.char, img), so scrolling back up always returns to the intro's final state.
-    tl.from(".hero-bg", { scale: 1.25, duration: 2.6, ease: "expo.out" }, 0.1)
+    // The intro moves the inner layer (.ci, .art img) and the scroll scene moves the outer layer
+    // (.char, .art), so scrolling back up always returns to the intro's final state.
+    // The print is pulled one block at a time: sky, then hills from back to front, and the sun rises behind them.
+    tl.from(".art-sky img", { scale: 1.12, duration: 2.6 }, 0.1)
+      .from(".art-ridge img", { yPercent: 45, duration: 2.1 }, 0.15)
+      .from(".art-front img", { yPercent: 70, duration: 2.2 }, 0.25)
+      .from(".art-sun img", { yPercent: 115, duration: 2.6 }, 0.5)
       .from(".lines .v", { scaleY: 0, duration: 1.6, stagger: 0.12, ease: "expo.inOut" }, 0.2)
       .from(".lines .h", { scaleX: 0, duration: 1.6, ease: "expo.inOut" }, 0.35)
       .from(nameEl.querySelectorAll(".ci"), {
@@ -78,9 +95,16 @@
         stagger: { each: 0.045, from: "center" },
       }, 0.7)
       .from(".plus", { rotate: -180, scale: 0, duration: 1.2 }, 1.1)
-      .from(".hero-meta > *", { autoAlpha: 0, y: 10, duration: 1, stagger: 0.08 }, 1.4);
+      .from([".hero-top > *", ".hero-meta > *"], { autoAlpha: 0, y: 10, duration: 1, stagger: 0.07 }, 1.35);
     return tl;
   }
+
+  // Clicking the Scroll cue glides straight to the six tiles (the distances follow the scene's length below)
+  document.querySelector(".scroll-cue")?.addEventListener("click", () => {
+    const target = innerHeight * (U.reduced ? 1.15 : innerWidth <= 700 ? 2.15 : 2.55);
+    if (U.lenis) U.lenis.scrollTo(target, { duration: 1.8 });
+    else window.scrollTo({ top: target, behavior: U.reduced ? "auto" : "smooth" });
+  });
 
   /* ---------- Scroll scene (pinned, scrubbed) ---------- */
   function scene() {
@@ -101,20 +125,18 @@
       });
       if (U.reduced) {
         // Reduced motion: simple opacity crossfade without shutter clip, scaling, or character roll
-        tl.to([".hero-bg", ".hero-meta", nameEl], { autoAlpha: 0, duration: 0.4 }, 0)
-          .to(stage, { "--fg": "#0b0b0b", "--ln": "rgba(11,11,11,.35)", duration: 0.3 }, 0.25)
-          .to(".plus", { color: "#0b0b0b", duration: 0.3 }, 0.25)
+        tl.to([".hero-bg", ".hero-front", ".hero-meta", ".hero-top", nameEl], { autoAlpha: 0, duration: 0.4 }, 0)
           .to(indexEl, { autoAlpha: 0.1, duration: 0.4 }, 0.4)
           .to(tiles, { autoAlpha: 1, duration: 0.4 }, 0.4)
           .to({}, { duration: 0.4 });
         return () => tl.scrollTrigger?.kill();
       }
-      // 1. the photo closes like a shutter onto the horizontal grid line
-      tl.to(".hero-bg", { clipPath: "inset(50% 0% 50% 0%)", duration: 1, ease: "power2.inOut" }, 0)
-        .to(bgImg, { scale: 1.2, duration: 1, ease: "power2.inOut" }, 0)
-        .to(stage, { "--fg": "#0b0b0b", "--ln": "rgba(11,11,11,.35)", duration: 0.35 }, 0.45)
-        .to(".plus", { color: "#0b0b0b", duration: 0.35 }, 0.45)
-        .to(".hero-meta", { autoAlpha: 0, duration: 0.3 }, 0.1)
+      // 1. the sun sets behind the ridge while the print closes like a shutter onto the horizontal grid line
+      tl.to([".hero-bg", ".hero-front"], { clipPath: "inset(50% 0% 50% 0%)", duration: 1, ease: "power2.inOut" }, 0)
+        .to(".art-sun", { yPercent: 70, duration: 1, ease: "power1.in" }, 0)
+        .to(".art-ridge", { yPercent: -5, duration: 1, ease: "power2.inOut" }, 0)
+        .to(".art-front", { yPercent: -12, duration: 1, ease: "power2.inOut" }, 0)
+        .to([".hero-meta", ".hero-top"], { autoAlpha: 0, duration: 0.3 }, 0.1)
       // 2. the name rolls up and out, the index title rolls in cleanly
         .to(nameChars, { yPercent: -110, duration: 0.6, stagger: { each: 0.03, from: "start" }, ease: "power2.in" }, 0.25)
         .to(indexChars, { yPercent: 0, duration: 0.7, stagger: { each: 0.035, from: "start" }, ease: "power2.out" }, 0.95)
@@ -126,6 +148,16 @@
         .to({}, { duration: 0.6 }); // hold at the end so the menu can be used
       return () => tl.scrollTrigger?.kill();
     });
+  }
+
+  /* ---------- Depth: the layers slide a little against each other as the mouse moves ---------- */
+  if (!U.reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const depth = [[".art-sun", -7], [".art-ridge", -12], [".art-front", -26]]
+      .map(([el, px]) => [gsap.quickTo(el, "x", { duration: 1.4, ease: "power3.out" }), px]);
+    stage.addEventListener("pointermove", (e) => {
+      const p = (e.clientX / innerWidth - 0.5) * 2;
+      depth.forEach(([to, px]) => to(p * px));
+    }, { passive: true });
   }
 
   let started = false;
@@ -141,9 +173,13 @@
   };
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
-  // Start once the picture has arrived AND every script on the page has run (ascii-field.js loads after this one),
+  // Start once every layer of the picture has arrived AND every script on the page has run (ascii-field.js loads after this one),
   // so no set-up work lands in the middle of the intro.
-  const ready = () => { if (bgImg.complete && bgImg.naturalWidth) go(); else { bgImg.addEventListener("load", go, { once: true }); bgImg.addEventListener("error", go, { once: true }); setTimeout(go, 2500); } };
+  const ready = () => {
+    const loaded = (img) => img.complete ? null : new Promise((ok) => { img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true }); });
+    Promise.all(layers.map(loaded)).then(go);
+    setTimeout(go, 2500);
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready, { once: true });
   else ready();
 

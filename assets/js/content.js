@@ -29,9 +29,9 @@ window.SITE = {
   ],
 
   // Homepage background. Put a photo credit in heroCredit ({ label, url }) or leave it empty to hide it.
-  // Also update the matching <img src="…"> in index.html so the browser preloads the same file.
-  heroImage: "images/hero-painted-2.webp",   // drawn from images/hero-trail.webp by tools/paint.js (see README)
-  heroAscii: true,   // drifting characters behind the name and on the six homepage tiles (false = off)
+  // The picture is four printed layers in images/hero/ (sky, sun, ridge, front), cut from images/hero-trail.webp by
+  // tools/print.py and placed in index.html. The name stands between the ridge and the hikers' hill.
+  heroAscii: true,   // drifting characters in the sky behind the name and on the six homepage tiles (false = off)
   heroCredit: null,
 
   // Footer: the line on the homepage, and the picture behind it (put your own in images/)

@@ -16,21 +16,30 @@
   <link rel="icon" href="favicon-32.png?v=4" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261203e">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230a">
 </head>
 <body class="home">
   <main>
     <section class="stage" aria-label="Introduction">
-      <div class="hero-bg"><img src="images/hero-painted-2.webp" alt="" fetchpriority="high" decoding="async"></div>
+      <div class="hero-bg">
+        <div class="art art-sky"><img src="images/hero/sky.webp" alt="" decoding="async"></div>
+        <div class="art art-sun"><img src="images/hero/sun.webp" alt="" decoding="async"></div>
+        <div class="art art-ridge"><img src="images/hero/ridge.webp" alt="" decoding="async"></div>
+      </div>
       <div class="lines" aria-hidden="true"><i class="v v1"></i><i class="v v2"></i><i class="h"></i></div>
+      <div class="hero-top small" aria-hidden="true">
+        <span class="hero-loc"><i class="hero-dot"></i><span class="hero-clock">JKT</span><span class="hero-coord"> · 06°12'S 106°50'E</span></span>
+        <span class="hero-ed"></span>
+      </div>
       <nav class="tiles" aria-label="Sections"></nav>
       <div class="titles">
         <h1 class="title title--name"></h1>
         <p class="title title--index" aria-hidden="true"></p>
       </div>
+      <div class="hero-front"><div class="art art-front"><img src="images/hero/front.webp" alt="" fetchpriority="high" decoding="async"></div></div>
       <div class="hero-meta small">
         <span class="meta-role"></span>
-        <span class="r scroll-cue"><i></i>Scroll</span>
+        <button type="button" class="r scroll-cue small" aria-label="Scroll to sections"><i></i>Scroll</button>
         <a class="c credit" target="_blank" rel="noopener"></a>
       </div>
     </section>
@@ -39,9 +48,9 @@
   <script src="assets/vendor/gsap.min.js?v=3.12.5"></script>
   <script src="assets/vendor/ScrollTrigger.min.js?v=3.12.5"></script>
   <script src="assets/vendor/lenis.min.js?v=1.1.13"></script>
-  <script src="assets/js/content.js?v=20261203e"></script>
-  <script src="assets/js/main.js?v=20261203e"></script>
-  <script src="assets/js/home.js?v=20261203e"></script>
-  <script src="assets/js/ascii-field.js?v=20261203e"></script>
+  <script src="assets/js/content.js?v=20261230a"></script>
+  <script src="assets/js/main.js?v=20261230a"></script>
+  <script src="assets/js/home.js?v=20261230a"></script>
+  <script src="assets/js/ascii-field.js?v=20261230a"></script>
 </body>
 </html>
