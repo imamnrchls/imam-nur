@@ -230,13 +230,36 @@
     case "blog": {
       titleLines = ["BLOG"];
       const posts = S.blog || S.writing || [];
-      html = head(titleLines, "Essays, notes and things I want to remember.", menuItem("blog").code) +
-        `<ol class="rows">${posts.map((w) => `
-          <li class="row" data-reveal><a href="article.html?slug=${encodeURIComponent(w.slug)}">
-            <span class="code">${esc(w.code)}</span>
-            <span><span class="t">${esc(w.title)}</span><p class="ex">${esc(w.excerpt)}</p></span>
-            <span class="code x mid">${esc((w.tags || []).join(", "))}</span><span class="code r">${fmtDate(w.date)}</span>
-          </a></li>`).join("")}</ol>`;
+      const readMin = (b) => Math.max(1, Math.round(String(b || "").trim().split(/\s+/).filter(Boolean).length / 190));
+      const years = posts.map((w) => String(w.date || "").slice(0, 4)).filter(Boolean).map(Number);
+      const span = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : "";
+      const tags = [...new Set(posts.flatMap((w) => w.tags || []))];
+      html = head(titleLines, "Essays, poems, notes and things worth keeping.", menuItem("blog").code) +
+        `<div class="blog-bar small" role="group" aria-label="Filter posts by tag">
+          <span class="muted">${posts.length} entries${span ? ` · ${span}` : ""}</span>
+          ${tags.length ? `<div class="blog-tags">
+            <button type="button" class="blog-tag is-on" data-tag="" aria-pressed="true">All</button>
+            ${tags.map((t) => `<button type="button" class="blog-tag" data-tag="${esc(t)}" aria-pressed="false">[${esc(t)}]</button>`).join("")}
+          </div>` : ""}
+        </div>
+        <ol class="blog-list">${posts.map((w, idx) => {
+          const n = String(idx + 1).padStart(2, "0");
+          return `<li class="blog-item" data-tags="${esc((w.tags || []).join(","))}" data-reveal>
+            <a href="article.html?slug=${encodeURIComponent(w.slug)}">
+              <span class="blog-idx code"><span class="blog-no">${n}</span><span class="muted">${esc(w.code)}</span></span>
+              <span class="blog-mid">
+                <span class="blog-t">${esc(w.title)}</span>
+                <p class="blog-ex">${esc(w.excerpt)}</p>
+                ${w.tags?.length ? `<span class="blog-itags code muted">${w.tags.map((t) => `[${esc(t)}]`).join(" ")}</span>` : ""}
+              </span>
+              <span class="blog-right code">
+                <span>${fmtDate(w.date)}</span>
+                <span class="muted">${readMin(w.body)} min</span>
+                <span class="blog-go" aria-hidden="true">${U.icon("ne")}</span>
+              </span>
+            </a>
+          </li>`;
+        }).join("")}</ol>`;
       break;
     }
     case "article": {
@@ -244,12 +267,23 @@
       const i = posts.findIndex((w) => w.slug === params.get("slug"));
       if (i < 0) { notFound("post"); break; }
       const w = posts[i], next = posts[(i + 1) % posts.length];
+      const mins = Math.max(1, Math.round(String(w.body || "").trim().split(/\s+/).filter(Boolean).length / 190));
       document.title = `${w.title} — ${S.name.join(" ")}`;
       titleLines = toLines(w.title);
-      html = head(titleLines, w.excerpt, w.code) +
-        `<article class="article">
-           <div class="meta small" data-reveal><span>${fmtDate(w.date)}</span><span class="muted">${esc(w.code)}</span>${w.tags?.length ? `<span class="muted">${esc(w.tags.join(", "))}</span>` : ""}<a href="blog.html">${U.icon("left")} All posts</a>${w.source ? `<a href="${esc(w.source)}" target="_blank" rel="noopener">Original post ${U.icon("ne")}</a>` : ""}</div>
-           <div class="prose" data-reveal>${prose(w.body)}</div>
+      html = `<div class="read-bar" aria-hidden="true"></div>` +
+        head(titleLines, w.excerpt, w.code) +
+        `<article class="article is-essay">
+           <div class="meta small" data-reveal>
+             <span>${fmtDate(w.date)}</span>
+             <span class="muted">${mins} min read</span>
+             <span class="muted">${esc(w.code)}</span>
+             ${w.tags?.length ? `<span class="muted">${w.tags.map((t) => `[${esc(t)}]`).join(" ")}</span>` : ""}
+             <a href="blog.html">${U.icon("left")} All posts</a>
+             ${w.source ? `<a href="${esc(w.source)}" target="_blank" rel="noopener">Original post ${U.icon("ne")}</a>` : ""}
+           </div>
+           <div class="prose" data-reveal>${prose(w.body)}
+             <div class="article-end small" aria-hidden="true"><i class="end-dot"></i><span>fin</span></div>
+           </div>
          </article>
          ${posts.length > 1 ? `<a class="next-link" href="article.html?slug=${encodeURIComponent(next.slug)}"><span class="small">Read next — ${esc(next.code)}</span><span class="t">${esc(next.title)}</span></a>` : ""}`;
       break;
@@ -543,6 +577,36 @@
       note.inert = !open;
       if (open) setTimeout(() => window.ScrollTrigger?.refresh(), 750);   // the page got taller
     });
+  }
+
+  /* ---------- Blog: tag filter; Article: reading progress bar ---------- */
+  if (page === "blog") {
+    const tagBtns = [...document.querySelectorAll(".blog-tag")];
+    const items = [...document.querySelectorAll(".blog-item")];
+    tagBtns.forEach((btn) => btn.addEventListener("click", () => {
+      const tag = btn.dataset.tag;
+      tagBtns.forEach((b) => { const on = b === btn; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+      items.forEach((el) => {
+        const list = (el.dataset.tags || "").split(",").filter(Boolean);
+        el.hidden = !!tag && !list.includes(tag);
+        if (!el.hidden) { el.style.opacity = 1; el.style.transform = "none"; }
+      });
+      window.ScrollTrigger?.refresh();
+      U.lenis?.resize();
+    }));
+  }
+  if (page === "article") {
+    const bar = document.querySelector(".read-bar");
+    if (bar) {
+      const updateBar = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const p = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
+        bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      };
+      addEventListener("scroll", updateBar, { passive: true });
+      addEventListener("resize", updateBar);
+      updateBar();
+    }
   }
 
   if (page === "photos" && S.photos.length) {
