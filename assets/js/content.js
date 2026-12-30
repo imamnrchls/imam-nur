@@ -46,12 +46,12 @@ window.SITE = {
 
   // The six tiles on the homepage. Each one is a menu entry.
   menu: [
-    { label: "About",      code: "AB-010-7", href: "about.html",                 image: "images/tiles/about-painted.webp" },
-    { label: "Gallery",    code: "GA-118-4", href: "photos.html",                image: "images/tiles/gallery-painted.webp" },
-    { label: "Blog",       code: "BL-207-3", href: "https://blog.imamnur.my.id", image: "images/tiles/writing-painted.webp" },
-    { label: "Portfolio",  code: "PF-001-1", href: "portfolio.html",             image: "images/tiles/portfolio-painted.webp" },
-    { label: "Music",      code: "MU-129-2", href: "music.html",                 image: "images/tiles/music-painted.webp" },
-    { label: "Contact",    code: "CT-024-8", href: "about.html#contact",         image: "images/tiles/contact-painted.webp" },
+    { label: "About",      code: "AB-010-7", href: "about.html",                 image: "images/tiles/about-art.webp" },
+    { label: "Gallery",    code: "GA-118-4", href: "photos.html",                image: "images/tiles/gallery-art.webp" },
+    { label: "Blog",       code: "BL-207-3", href: "https://blog.imamnur.my.id", image: "images/tiles/blog-art.webp" },
+    { label: "Portfolio",  code: "PF-001-1", href: "portfolio.html",             image: "images/tiles/portfolio-art.webp" },
+    { label: "Music",      code: "MU-129-2", href: "music.html",                 image: "images/tiles/music-art.webp" },
+    { label: "Contact",    code: "CT-024-8", href: "about.html#contact",         image: "images/tiles/contact-art.webp" },
   ],
 
   about: {
