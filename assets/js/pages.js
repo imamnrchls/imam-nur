@@ -41,7 +41,7 @@
     document.querySelector(".page-code").textContent = code;
     return `<header class="page-head"><h1 class="title" id="pageTitle"></h1>${lede ? `<div class="lede"><p class="small muted">${code ? esc(code) : ""}</p><p data-reveal>${esc(lede)}</p></div>` : ""}</header>`;
   };
-  const menuItem = (key) => S.menu.find((m) => m.href.startsWith(key)) || { code: "" };
+  const menuItem = (key) => S.menu.find((m) => m.href.startsWith(key) || m.label.toLowerCase() === key) || { code: "" };
 
   /* ---------- Portfolio artwork ----------
      Projects without a public screenshot get a small artwork drawn from their real numbers
@@ -225,6 +225,34 @@
           <div class="lb-stage"><img alt=""><video controls playsinline loop hidden></video></div>
           <div class="lb-bot small"><button type="button" class="lb-prev small">${U.icon("left")} Prev</button><span class="lb-cap"></span><button type="button" class="lb-next small">Next ${U.icon("right")}</button></div>
         </div>`;
+      break;
+    }
+    case "blog": {
+      titleLines = ["BLOG"];
+      const posts = S.blog || S.writing || [];
+      html = head(titleLines, "Essays, notes and things I want to remember.", menuItem("blog").code) +
+        `<ol class="rows">${posts.map((w) => `
+          <li class="row" data-reveal><a href="article.html?slug=${encodeURIComponent(w.slug)}">
+            <span class="code">${esc(w.code)}</span>
+            <span><span class="t">${esc(w.title)}</span><p class="ex">${esc(w.excerpt)}</p></span>
+            <span class="code x mid">${esc((w.tags || []).join(", "))}</span><span class="code r">${fmtDate(w.date)}</span>
+          </a></li>`).join("")}</ol>`;
+      break;
+    }
+    case "article": {
+      const posts = S.blog || S.writing || [];
+      const i = posts.findIndex((w) => w.slug === params.get("slug"));
+      if (i < 0) { notFound("post"); break; }
+      const w = posts[i], next = posts[(i + 1) % posts.length];
+      document.title = `${w.title} — ${S.name.join(" ")}`;
+      titleLines = toLines(w.title);
+      const blogHome = location.hostname === "blog.imamnur.my.id" ? "/" : "blog.html";
+      html = head(titleLines, w.excerpt, w.code) +
+        `<article class="article">
+           <div class="meta small" data-reveal><span>${fmtDate(w.date)}</span><span class="muted">${esc(w.code)}</span>${w.tags?.length ? `<span class="muted">${esc(w.tags.join(", "))}</span>` : ""}<a href="${blogHome}">${U.icon("left")} All posts</a>${w.source ? `<a href="${esc(w.source)}" target="_blank" rel="noopener">Original post ${U.icon("ne")}</a>` : ""}</div>
+           <div class="prose" data-reveal>${prose(w.body)}</div>
+         </article>
+         ${posts.length > 1 ? `<a class="next-link" href="article.html?slug=${encodeURIComponent(next.slug)}"><span class="small">Read next — ${esc(next.code)}</span><span class="t">${esc(next.title)}</span></a>` : ""}`;
       break;
     }
     case "about": {
